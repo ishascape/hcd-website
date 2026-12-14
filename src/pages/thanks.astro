@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { primaryEmail, primaryPhone } from '../data/site';
+---
+<Base title="Thank you">
+  <section class="section">
+    <div class="wrap thanks">
+      <img src="/brand/butterfly.svg" alt="" width="72" height="72" />
+      <h1>Thank you. <em class="accent">We've got your enquiry.</em></h1>
+      <p class="lede">Our sales team will be in touch soon. If it's urgent, call <a href={`tel:${primaryPhone.tel}`}>{primaryPhone.value}</a> or email <a href={`mailto:${primaryEmail.value}`}>{primaryEmail.value}</a>.</p>
+      <a class="btn btn--primary" href="/products/">Back to products</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .thanks { text-align: center; display: grid; justify-items: center; gap: 12px; padding: 40px 0; }
+  .thanks .lede { margin: 0 auto 20px; }
+  .thanks h1 { font-size: clamp(2rem, 4vw, 3rem); }
+</style>

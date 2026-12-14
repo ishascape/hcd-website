@@ -1,0 +1,226 @@
+---
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { company, contacts, primaryEmail, primaryPhone, categories } from '../data/site';
+
+interface Props { title?: string; description?: string; image?: string }
+const {
+  title,
+  description = `${company.legalName}: ${company.positioning} Supplying Kenya since 1996.`,
+  image = '/images/company/premises.webp',
+} = Astro.props;
+const fullTitle = title ? `${title} | HealthCare Direct` : 'HealthCare Direct | Medical disposables, gloves and PPE, Kenya';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/products/', label: 'Products' },
+  { href: '/industries/', label: 'Industries' },
+  { href: '/about/', label: 'About us' },
+  { href: '/contact/', label: 'Contact' },
+];
+const canonical = new URL(path, Astro.site);
+const year = new Date().getFullYear();
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.legalName,
+  url: Astro.site?.toString(),
+  logo: new URL('/brand/butterfly.png', Astro.site).toString(),
+  foundingDate: String(company.founded),
+  email: primaryEmail.value,
+  telephone: primaryPhone.value,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Unit 23/24, Alpha Centre, Mombasa Road',
+    addressLocality: 'Nairobi',
+    addressCountry: 'KE',
+    postOfficeBoxNumber: '46414-00100',
+  },
+  sameAs: [company.social.facebook, company.social.linkedin],
+};
+---
+<!doctype html>
+<html lang="en-KE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/brand/butterfly.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/butterfly.png" />
+    <meta name="theme-color" content="#2E3192" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HealthCare Direct" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="topbar">
+      <div class="wrap topbar__inner">
+        <span class="topbar__note">Direct importers and distributors, Nairobi, since 1996</span>
+        <div class="topbar__links">
+          <a href={`tel:${primaryPhone.tel}`}><Icon name="phone" /> {primaryPhone.value}</a>
+          <a href={`mailto:${primaryEmail.value}`}><Icon name="mail" /> {primaryEmail.value}</a>
+        </div>
+      </div>
+    </div>
+
+    <header class="header" data-header>
+      <div class="wrap header__inner">
+        <a href="/" class="header__logo" aria-label="HealthCare Direct (K) Limited, home">
+          <img src="/brand/logo-hcd.svg" alt="HealthCare Direct (K) Limited" width="320" height="45" />
+        </a>
+        <nav class="header__nav" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+            ))}
+          </ul>
+          <a class="btn btn--primary btn--sm header__cta" href="/contact/">Send an enquiry</a>
+        </nav>
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-toggle>
+          <span class="visually-hidden">Menu</span>
+          <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <div class="wrap">
+          <ul>
+            {nav.map((item) => (<li><a href={item.href}>{item.label}</a></li>))}
+          </ul>
+          <div class="mobile-nav__contact">
+            <a class="btn btn--primary" href={`tel:${primaryPhone.tel}`}><Icon name="phone" /> Call {primaryPhone.value}</a>
+            <a class="btn btn--ghost" href={`mailto:${primaryEmail.value}`}><Icon name="mail" /> {primaryEmail.value}</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <img src="/brand/logo-hcd-white.svg" alt="HealthCare Direct (K) Limited" width="280" height="40" loading="lazy" />
+            <p>{company.positioning}</p>
+            <div class="footer__social">
+              <a href={company.social.facebook} rel="noopener" target="_blank" aria-label="HealthCare Direct on Facebook"><Icon name="facebook" /></a>
+              <a href={company.social.linkedin} rel="noopener" target="_blank" aria-label="HealthCare Direct on LinkedIn"><Icon name="linkedin" /></a>
+            </div>
+          </div>
+          <div>
+            <h2 class="footer__title">Products</h2>
+            <ul>
+              {categories.map((c) => (<li><a href={`/products/?category=${c.id}`}>{c.name}</a></li>))}
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Company</h2>
+            <ul>
+              <li><a href="/about/">About us</a></li>
+              <li><a href="/about/#community">Community</a></li>
+              <li><a href="/industries/">Industries we supply</a></li>
+              <li><a href="/contact/">Contact and enquiries</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer__title">Talk to us</h2>
+            <ul class="footer__contact">
+              {contacts.phones.map((p) => (<li><a href={`tel:${p.tel}`}>{p.value}</a></li>))}
+              {contacts.emails.map((e) => (<li><a href={`mailto:${e.value}`}>{e.value}</a></li>))}
+              <li class="footer__addr">{company.addressLine}</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__base">
+          <span>© {year} {company.legalName} · {company.addressLine}</span>
+          <span>HealthCare® and HandCare® are registered trademarks of {company.legalName}.</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href={`https://wa.me/${primaryPhone.tel.replace('+', '')}`} target="_blank" rel="noopener" aria-label={`WhatsApp HealthCare Direct on ${primaryPhone.value}`}>
+      <Icon name="whatsapp" />
+    </a>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('[data-toggle]');
+      const panel = document.getElementById('mobile-nav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (panel) panel.hidden = open;
+        document.body.classList.toggle('nav-open', !open);
+      });
+      const header = document.querySelector('[data-header]');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+    </script>
+  </body>
+</html>
+
+<style>
+  .topbar { background: var(--midnight); color: #c9ccf3; font-size: 0.85rem; }
+  .topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; }
+  .topbar__links { display: flex; gap: 22px; }
+  .topbar a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+  .topbar a:hover { color: var(--aqua); }
+  .topbar :global(svg) { width: 15px; height: 15px; color: var(--aqua); }
+  @media (max-width: 760px) { .topbar__note { display: none; } .topbar__inner { justify-content: center; } .topbar__links a:last-child { display: none; } }
+
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+  .header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 6px 20px -16px rgba(21,23,63,.4); }
+  .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 78px; }
+  .header__logo img { width: clamp(220px, 26vw, 320px); height: auto; }
+  .header__nav { display: flex; align-items: center; gap: 28px; }
+  .header__nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .header__nav ul a { display: block; padding: 8px 14px; border-radius: 999px; color: var(--ink); font-weight: 600; text-decoration: none; font-size: 0.98rem; }
+  .header__nav ul a:hover { background: var(--sky); color: var(--navy); }
+  .header__nav ul a[aria-current='page'] { color: var(--navy); background: var(--sky); }
+  .header__toggle { display: none; background: none; border: 0; color: var(--navy); padding: 8px; cursor: pointer; }
+  .header__toggle :global(svg) { width: 28px; height: 28px; }
+  .header__toggle :global(.i-close) { display: none; }
+  .header__toggle[aria-expanded='true'] :global(.i-open) { display: none; }
+  .header__toggle[aria-expanded='true'] :global(.i-close) { display: block; }
+  .mobile-nav { border-top: 1px solid var(--line); background: #fff; padding: 12px 0 28px; }
+  .mobile-nav ul { list-style: none; margin: 0 0 20px; padding: 0; }
+  .mobile-nav ul a { display: block; padding: 14px 0; font-size: 1.2rem; font-weight: 700; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .mobile-nav__contact { display: grid; gap: 12px; }
+  @media (max-width: 960px) {
+    .header__nav { display: none; }
+    .header__toggle { display: block; }
+    .header__inner { min-height: 66px; }
+  }
+
+  .footer { background: var(--midnight); color: #b9bde8; padding: 72px 0 28px; margin-top: 0; font-size: 0.95rem; }
+  .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; }
+  @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+  .footer__brand img { width: 260px; margin-bottom: 20px; }
+  .footer__brand p { max-width: 36ch; }
+  .footer__title { color: #fff; font-size: 0.8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+  .footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .footer a { color: #e4e6ff; text-decoration: none; }
+  .footer a:hover { color: var(--aqua); }
+  .footer__addr { color: #9da2d6; }
+  .footer__social { display: flex; gap: 10px; }
+  .footer__social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; }
+  .footer__social a:hover { border-color: var(--aqua); }
+  .footer__social :global(svg) { width: 20px; height: 20px; }
+  .footer__base { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: #9da2d6; }
+
+  .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: var(--shadow-lg); transition: transform .15s; }
+  .wa-float:hover { transform: scale(1.06); color: #fff; }
+  .wa-float :global(svg) { width: 28px; height: 28px; }
+</style>

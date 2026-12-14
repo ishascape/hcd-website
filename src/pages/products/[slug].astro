@@ -1,0 +1,138 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { products, categories, primaryEmail, primaryPhone, type Product } from '../../data/site';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+interface Props { product: Product }
+const { product } = Astro.props;
+const cat = categories.find((c) => c.id === product.category)!;
+const brandClass = product.brand === 'HandCare' ? 'handcare' : 'healthcare';
+const related = products.filter((p) => p.category === product.category && p.slug !== product.slug).slice(0, 4);
+const fullName = `${product.brand} ${product.name}`;
+const enquire = `/contact/?product=${encodeURIComponent(fullName)}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: fullName,
+  description: product.summary,
+  brand: { '@type': 'Brand', name: product.brand },
+  image: product.images.map((i) => new URL(i, Astro.site).toString()),
+  category: cat.name,
+};
+---
+<Base title={fullName} description={`${fullName}. ${product.summary} Supplied in bulk across Kenya by HealthCare Direct.`} image={product.images[0]}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <div class="wrap crumbs">
+    <nav aria-label="Breadcrumb">
+      <a href="/products/">Products</a> <span aria-hidden="true">/</span>
+      <a href={`/products/?category=${cat.id}`}>{cat.name}</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">{product.name}</span>
+    </nav>
+  </div>
+
+  <section class="wrap pd">
+    <div class="pd__gallery" data-gallery>
+      <div class="pd__main">
+        {product.images[0]
+          ? <img src={product.images[0]} alt={fullName} width="1000" height="1000" data-main />
+          : <Placeholder brand={product.brand} />}
+      </div>
+      {product.images.length > 1 && (
+        <div class="pd__thumbs">
+          {product.images.map((src, i) => (
+            <button type="button" class={i === 0 ? 'is-active' : ''} data-src={src} aria-label={`Show image ${i + 1} of ${product.images.length}`}>
+              <img src={src} alt="" loading="lazy" width="120" height="120" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <div class="pd__info">
+      <span class={`brand-tag brand-tag--${brandClass}`}>{product.brand} · {cat.name}</span>
+      <h1>{product.name}</h1>
+      <p class="pd__summary">{product.summary}</p>
+
+      <dl class="specs">
+        {product.specs.map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
+        {product.sizes.length > 0 && (<div><dt>Sizes</dt><dd class="specs__chips">{product.sizes.map((s) => <span class="chip">{s}</span>)}</dd></div>)}
+        {product.singleUse && (<div><dt>Use</dt><dd>Single use</dd></div>)}
+      </dl>
+
+      <div class="pd__uses">
+        <h2>Used in</h2>
+        <ul>{product.uses.map((u) => (<li><Icon name="check" /> {u}</li>))}</ul>
+      </div>
+
+      {product.latexNote && <p class="pd__note">{product.latexNote}</p>}
+
+      <div class="pd__cta">
+        <a class="btn btn--primary" href={enquire}>Enquire about this product <Icon name="arrow" /></a>
+        <div class="pd__direct">
+          <a href={`tel:${primaryPhone.tel}`}><Icon name="phone" /> {primaryPhone.value}</a>
+          <a href={`mailto:${primaryEmail.value}?subject=${encodeURIComponent('Enquiry: ' + fullName)}`}><Icon name="mail" /> {primaryEmail.value}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Same range</p><h2>More {cat.name.toLowerCase()}</h2></div></div>
+        <div class="grid grid--4">{related.map((p) => <ProductCard product={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <ContactBand />
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((g) => {
+    const main = g.querySelector<HTMLImageElement>('[data-main]');
+    g.querySelectorAll<HTMLButtonElement>('[data-src]').forEach((b) => b.addEventListener('click', () => {
+      if (main) main.src = b.dataset.src!;
+      g.querySelectorAll('[data-src]').forEach((x) => x.classList.toggle('is-active', x === b));
+    }));
+  });
+</script>
+
+<style>
+  .crumbs { padding-top: 28px; font-size: 0.9rem; color: var(--muted); }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--navy); }
+  .crumbs span[aria-current] { color: var(--ink); font-weight: 600; }
+  .pd { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); padding-top: 28px; padding-bottom: 88px; align-items: start; }
+  @media (max-width: 880px) { .pd { grid-template-columns: 1fr; } }
+  .pd__gallery { position: sticky; top: 100px; }
+  @media (max-width: 880px) { .pd__gallery { position: static; } }
+  .pd__main { aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: #fff; display: grid; place-items: center; }
+  .pd__main img { width: 100%; height: 100%; object-fit: contain; padding: 28px; }
+  .pd__thumbs { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .pd__thumbs button { width: 84px; height: 84px; border: 2px solid var(--line); border-radius: 12px; background: #fff; padding: 6px; cursor: pointer; }
+  .pd__thumbs button.is-active { border-color: var(--navy); }
+  .pd__thumbs img { width: 100%; height: 100%; object-fit: contain; }
+  .pd__info h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0 14px; }
+  .pd__summary { font-size: 1.2rem; color: var(--muted); }
+  .specs { margin: 28px 0; border-top: 1px solid var(--line); }
+  .specs > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .specs dt { color: var(--muted); font-weight: 600; font-size: 0.93rem; }
+  .specs dd { margin: 0; font-weight: 600; }
+  .specs__chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pd__uses h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .pd__uses ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .pd__uses li { display: flex; gap: 10px; align-items: center; }
+  .pd__uses :global(svg) { width: 18px; height: 18px; color: var(--deep-cyan); flex: none; }
+  .pd__note { margin-top: 24px; padding: 14px 18px; background: var(--paper); border-left: 3px solid var(--red); border-radius: 8px; font-size: 0.92rem; color: var(--muted); }
+  .pd__cta { margin-top: 32px; padding: 26px; background: var(--sky); border-radius: var(--radius); display: grid; gap: 16px; justify-items: start; }
+  .pd__direct { display: flex; gap: 20px; flex-wrap: wrap; }
+  .pd__direct a { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .pd__direct :global(svg) { width: 18px; height: 18px; }
+</style>

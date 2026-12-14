@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { company, contacts, industries, products } from '../data/site';
+
+// Optional: set PUBLIC_FORM_ENDPOINT (e.g. a Formspree URL) to post the form there.
+// Without it, the form uses Netlify Forms and redirects to /thanks/.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<Base title="Contact us" description="Contact HealthCare Direct for HandCare gloves, HealthCare first aid kits, PPE and medical disposables. Call +254 722 513 637 or email sales@hcdke.com.">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's talk about <em class="accent">your order.</em></h1>
+      <p class="lede">Tell us what you need and roughly how much. Our sales team will confirm availability and send you a quotation.</p>
+    </div>
+  </section>
+
+  <section class="section contact">
+    <div class="wrap contact__grid">
+      <div class="contact__formwrap">
+        <form class="form" name="enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-endpoint={endpoint} data-form>
+          <input type="hidden" name="form-name" value="enquiry" />
+          <p class="visually-hidden"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+          <h2>Send an enquiry</h2>
+          <div class="form__row">
+            <label class="field"><span>Your name <b aria-hidden="true">*</b></span><input name="name" required autocomplete="name" /></label>
+            <label class="field"><span>Organisation</span><input name="organisation" autocomplete="organization" /></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>Email <b aria-hidden="true">*</b></span><input type="email" name="email" required autocomplete="email" /></label>
+            <label class="field"><span>Phone <b aria-hidden="true">*</b></span><input type="tel" name="phone" required autocomplete="tel" placeholder="+254 7…" /></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span>Your sector</span>
+              <select name="sector">
+                <option value="">Choose one</option>
+                {industries.map((i) => <option>{i.name}</option>)}
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="field"><span>Town or county</span><input name="location" autocomplete="address-level2" placeholder="e.g. Nairobi, Naivasha" /></label>
+          </div>
+          <label class="field"><span>Products you're interested in</span>
+            <input name="products" list="product-list" data-product placeholder="e.g. Nitrile examination gloves, size M" />
+            <datalist id="product-list">{products.map((p) => <option value={`${p.brand} ${p.name}`} />)}</datalist>
+          </label>
+          <label class="field"><span>Quantities and details <b aria-hidden="true">*</b></span>
+            <textarea name="message" rows="5" required placeholder="How much do you need, how often, and where should it be delivered?"></textarea>
+          </label>
+          <label class="check"><input type="checkbox" name="consent" required /> <span>I agree that HealthCare Direct may contact me about this enquiry.</span></label>
+          <button class="btn btn--primary" type="submit" data-submit>Send enquiry <Icon name="arrow" /></button>
+          <p class="form__status" role="status" aria-live="polite" data-status></p>
+        </form>
+      </div>
+
+      <aside class="contact__aside">
+        <div class="cbox">
+          <h2>Call or WhatsApp</h2>
+          <ul>
+            {contacts.phones.map((p) => (
+              <li>
+                <span class="cbox__label">{p.label}</span>
+                <a class="cbox__value" href={`tel:${p.tel}`}><Icon name="phone" /> {p.value}</a>
+                {p.whatsapp && <a class="cbox__wa" href={`https://wa.me/${p.tel.replace('+', '')}`} target="_blank" rel="noopener"><Icon name="whatsapp" /> Chat on WhatsApp</a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="cbox">
+          <h2>Email</h2>
+          <ul>
+            {contacts.emails.map((e) => (
+              <li><span class="cbox__label">{e.label}</span><a class="cbox__value" href={`mailto:${e.value}`}><Icon name="mail" /> {e.value}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div class="cbox">
+          <h2>Visit us</h2>
+          <p class="cbox__addr"><Icon name="pin" /><span>{company.address.map((l) => <>{l}<br /></>)}</span></p>
+          <a href={company.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+          <h3>Opening hours</h3>
+          <dl class="hours">
+            {company.hours.map((h) => (<div><dt>{h.days}</dt><dd>{h.time}</dd></div>))}
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-form]');
+  if (form) {
+    const product = new URLSearchParams(location.search).get('product');
+    const productInput = form.querySelector<HTMLInputElement>('[data-product]');
+    if (product && productInput) productInput.value = product;
+
+    const endpoint = form.dataset.endpoint;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    if (endpoint) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submit.disabled = true;
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          location.href = '/thanks/';
+        } catch {
+          status.textContent = 'Sorry, that did not send. Please call +254 722 513 637 or email sales@hcdke.com.';
+          submit.disabled = false;
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .phead { background: var(--sky); padding: clamp(48px, 7vw, 88px) 0 clamp(40px, 5vw, 64px); }
+  .contact { padding-top: 56px; }
+  .contact__grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 920px) { .contact__grid { grid-template-columns: 1fr; } }
+  .form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 44px); box-shadow: var(--shadow); display: grid; gap: 18px; }
+  .form h2 { font-size: 1.6rem; margin-bottom: 4px; }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 600px) { .form__row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; }
+  .field span { font-weight: 600; font-size: 0.93rem; }
+  .field b { color: var(--deep-red); }
+  .field input, .field select, .field textarea { font: 500 1rem var(--font-sans); padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); width: 100%; transition: border-color .15s, background .15s; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--cyan); background: #fff; box-shadow: 0 0 0 4px rgba(0,173,239,.15); }
+  .field textarea { resize: vertical; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 0.93rem; color: var(--muted); }
+  .check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--navy); }
+  .form button { justify-self: start; }
+  .form__status { margin: 0; font-weight: 600; color: var(--deep-red); }
+  .contact__aside { display: grid; gap: 20px; }
+  .cbox { background: var(--paper); border-radius: var(--radius); padding: 26px; }
+  .cbox h2 { font-size: 1.15rem; margin-bottom: 14px; }
+  .cbox h3 { font-size: 1rem; margin: 20px 0 10px; }
+  .cbox ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .cbox__label { display: block; font-size: 0.83rem; color: var(--muted); font-weight: 600; }
+  .cbox__value { display: inline-flex; align-items: center; gap: 9px; font-size: 1.15rem; font-weight: 800; color: var(--navy); text-decoration: none; letter-spacing: -0.01em; }
+  .cbox__value:hover { color: var(--deep-cyan); }
+  .cbox :global(svg) { width: 18px; height: 18px; flex: none; }
+  .cbox__wa { display: flex; width: fit-content; align-items: center; gap: 7px; margin-top: 6px; font-size: 0.9rem; font-weight: 700; color: #128c4a; text-decoration: none; }
+  .cbox__addr { display: flex; gap: 10px; }
+  .cbox__addr :global(svg) { color: var(--deep-cyan); margin-top: 4px; }
+  .hours { margin: 0; display: grid; gap: 6px; font-size: 0.93rem; }
+  .hours div { display: flex; justify-content: space-between; gap: 12px; }
+  .hours dt { color: var(--muted); }
+  .hours dd { margin: 0; font-weight: 600; }
+</style>

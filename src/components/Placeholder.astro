@@ -1,0 +1,15 @@
+---
+// Shown where no approved product photo exists yet.
+interface Props { brand: string }
+const { brand } = Astro.props;
+const isHand = brand === 'HandCare';
+---
+<div class={`ph ${isHand ? 'ph--hand' : ''}`} role="img" aria-label="Photo coming soon">
+  <img src={isHand ? '/brand/handcare-mark.svg' : '/brand/butterfly.svg'} alt="" />
+  <span>Photo coming soon</span>
+</div>
+<style>
+  .ph { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: 14px; background: var(--sky); color: var(--deep-cyan); font-size: .85rem; font-weight: 600; }
+  .ph--hand { background: var(--red-tint); color: var(--deep-red); }
+  .ph img { width: 34%; max-width: 140px; opacity: .9; }
+</style>

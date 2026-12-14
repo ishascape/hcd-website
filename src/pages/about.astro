@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { company, companyImages } from '../data/site';
+
+const values = [
+  { icon: 'shield', title: 'Dependable', text: 'Registered products, consistent brands and stock you can reorder with confidence.' },
+  { icon: 'box', title: 'Practical', text: 'We know the job each product does, from the ward to the flower farm, and supply what fits it.' },
+  { icon: 'truck', title: 'Direct', text: 'As importers, we deal with you directly and keep supply simple.' },
+  { icon: 'heart', title: 'Caring', text: 'A family business that has supported Kenyan communities since the day we opened.' },
+];
+const timeline = [
+  { year: '1996', text: 'HealthCare Direct is founded in Nairobi.' },
+  { year: '2009', text: 'Ranked No. 81 in the KPMG / Nation Media Group Top 100 Mid-Sized Companies.' },
+  { year: '2010', text: 'Climbs to No. 22 in the Top 100 Mid-Sized Companies.' },
+  { year: '2011', text: 'Ranked No. 14 in the Top 100 Mid-Sized Companies.' },
+  { year: '2018', text: 'Launches Project Mobility Matters, donating wheelchairs and mobility aids.' },
+  { year: '2022', text: 'Top 100 Mid-Sized Companies: No. 1 Top Family Business and No. 1 Top Woman CEO of the Year.' },
+];
+---
+<Base title="About us" description="HealthCare Direct (K) Ltd has imported and distributed medical disposables, gloves, first aid kits and PPE in Kenya since 1996.">
+  <section class="ahero">
+    <div class="wrap ahero__inner">
+      <div>
+        <p class="eyebrow">About HealthCare Direct</p>
+        <h1>A Kenyan family business, <em class="accent">keeping teams protected since 1996.</em></h1>
+        <p class="lede">{company.legalName} imports and distributes medical disposables, first aid kits, personal protective equipment and rubber bands across Kenya, under our own registered HealthCare and HandCare brands.</p>
+      </div>
+      <img src={companyImages.premises} alt="HealthCare Direct premises and delivery vans, Alpha Centre, Mombasa Road" width="960" height="640" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Our vision</p>
+        <blockquote class="vision">“{company.vision}”</blockquote>
+      </div>
+      <div class="prose">
+        <p>For three decades we have supplied the people who keep Kenya running: nurses and doctors, lab technicians and dentists, flower farm and pack house teams, food processors, builders, drivers and cleaners.</p>
+        <p>We import directly and hold stock in Nairobi, so customers get consistent, branded products from one dependable source. Our products and suppliers are registered with the Pharmacy and Poisons Board and the Anti-Counterfeit Authority, and HealthCare and HandCare are our own registered trademarks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">What we stand for</p><h2>Our values</h2></div></div>
+      <div class="grid grid--4">
+        {values.map((v) => (
+          <div class="card"><div class="icon-tile"><Icon name={v.icon} /></div><h3>{v.title}</h3><p class="small">{v.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Milestones</p><h2>Our journey</h2></div></div>
+      <ol class="timeline">
+        {timeline.map((t) => (<li><span class="timeline__year">{t.year}</span><p>{t.text}</p></li>))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--sky" id="community">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2>Project Mobility Matters</h2>
+        <p class="lede">Since 2018, Project Mobility Matters has donated <strong>1,785 wheelchairs</strong> and <strong>1,050 mobility aids</strong> to people across Kenya.</p>
+      </div>
+      <div class="prose">
+        <p>Giving back has been part of HealthCare Direct since 1996. Alongside our mobility programme we have helped with school fees, hospital treatment, medicines and food parcels.</p>
+        <p>We work with partners including The Amara Charitable Trust, Teresa's homes for the elderly and disabled, and Lions and Rotary clubs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Our brands</p><h2>Registered trademarks</h2></div></div>
+      <div class="grid grid--3">
+        <div class="card tm"><img src="/brand/butterfly.svg" alt="" width="48" height="48" /><h3>HealthCare®</h3><p class="small">Bandages, masks, medical disposables, rubber bands, adult diapers, ear muffs and hi-vis clothing.</p></div>
+        <div class="card tm"><img src="/brand/handcare-mark.svg" alt="" width="48" height="48" /><h3>HandCare®</h3><p class="small">Safety gloves, and surgical and examination gloves.</p></div>
+        <div class="card tm"><img src="/brand/butterfly.svg" alt="" width="48" height="48" /><h3>HealthCare First Aid Kits®</h3><p class="small">First aid kits for vehicles, homes, shops, schools and workplaces.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <ContactBand title="Work with us" text="Whether you run a clinic, a farm or a factory, we'd like to hear what you need." />
+</Base>
+
+<style>
+  .ahero { background: var(--sky); padding: clamp(48px, 7vw, 96px) 0; }
+  .ahero__inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .ahero__inner { grid-template-columns: 1fr; } }
+  .ahero h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+  .ahero img { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 24px; } }
+  .vision { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.2; color: var(--navy); }
+  .prose p { font-size: 1.1rem; color: var(--muted); }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-top: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 28px 20px 0 0; }
+  .timeline li::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--cyan); }
+  .timeline li:last-child::before { border-color: var(--red); }
+  .timeline__year { font-size: 1.7rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+  .timeline p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  .tm img { margin-bottom: 16px; }
+</style>
