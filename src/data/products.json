@@ -1,0 +1,1205 @@
+{
+  "categories": [
+    {
+      "id": "medical-gloves",
+      "brand": "HandCare",
+      "name": "Medical gloves",
+      "blurb": "Examination, surgical and polythene gloves for clinical, lab and food work."
+    },
+    {
+      "id": "work-gloves",
+      "brand": "HandCare",
+      "name": "Industrial & work gloves",
+      "blurb": "Knitted, coated, rubber and leather gloves for farms, factories and sites."
+    },
+    {
+      "id": "first-aid",
+      "brand": "HealthCare",
+      "name": "First aid kits",
+      "blurb": "Personal, wall-mountable and occupational kits for vehicles, shops and workplaces."
+    },
+    {
+      "id": "clinical-disposables",
+      "brand": "HealthCare",
+      "name": "Medical disposables",
+      "blurb": "Masks, hair nets, shoe covers, aprons, bandages, gauze swabs and adult diapers."
+    },
+    {
+      "id": "safety-gear",
+      "brand": "HealthCare",
+      "name": "Safety gear",
+      "blurb": "Respiratory, eye and hearing protection, and high-visibility vests."
+    },
+    {
+      "id": "thermometers",
+      "brand": "HealthCare",
+      "name": "Thermometers",
+      "blurb": "Non-contact infra-red thermometers for clinics, homes and workplaces."
+    },
+    {
+      "id": "rubber-bands",
+      "brand": "HealthCare",
+      "name": "Rubber bands",
+      "blurb": "Natural and blue rubber bands in bulk for flower farms, packaging and banks."
+    }
+  ],
+  "products": [
+    {
+      "slug": "latex-exam-powdered",
+      "name": "Latex Examination Gloves, Powdered",
+      "brand": "HandCare",
+      "category": "medical-gloves",
+      "summary": "Non-sterile, powdered latex examination gloves for everyday clinical and lab work.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Natural rubber latex"
+        },
+        {
+          "label": "AQL",
+          "value": "1.5"
+        },
+        {
+          "label": "Sterile",
+          "value": "No, non-sterile"
+        },
+        {
+          "label": "Powder",
+          "value": "Powdered"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "Laboratories",
+        "Doctors and dentists",
+        "Food processing"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": true,
+      "images": [
+        "/images/products/latex-exam-powdered-1.webp",
+        "/images/products/latex-exam-powdered-2.webp"
+      ]
+    },
+    {
+      "slug": "latex-exam-powderfree",
+      "name": "Latex Examination Gloves, Powder Free",
+      "brand": "HandCare",
+      "category": "medical-gloves",
+      "summary": "Textured, powder-free latex examination gloves with low protein content.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Natural rubber latex"
+        },
+        {
+          "label": "AQL",
+          "value": "1.5"
+        },
+        {
+          "label": "Sterile",
+          "value": "No, non-sterile"
+        },
+        {
+          "label": "Powder",
+          "value": "Powder free"
+        },
+        {
+          "label": "Surface",
+          "value": "Textured"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "Laboratories",
+        "Doctors and dentists",
+        "Food processing"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": true,
+      "images": [
+        "/images/products/latex-exam-powderfree-1.webp",
+        "/images/products/latex-exam-powderfree-2.webp"
+      ]
+    },
+    {
+      "slug": "nitrile-exam-powderfree",
+      "name": "Nitrile Examination Gloves, Powder Free",
+      "brand": "HandCare",
+      "category": "medical-gloves",
+      "summary": "Latex-free nitrile examination gloves with finger-textured grip.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Nitrile (latex free)"
+        },
+        {
+          "label": "AQL",
+          "value": "1.5"
+        },
+        {
+          "label": "Sterile",
+          "value": "No, non-sterile"
+        },
+        {
+          "label": "Powder",
+          "value": "Powder free"
+        },
+        {
+          "label": "Surface",
+          "value": "Finger textured"
+        }
+      ],
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "Laboratories",
+        "Doctors and dentists",
+        "Food processing",
+        "Cleaning"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/nitrile-exam-powderfree-1.webp",
+        "/images/products/nitrile-exam-powderfree-2.webp"
+      ]
+    },
+    {
+      "slug": "latex-surgical-sterile",
+      "name": "Latex Surgical Gloves, Sterile",
+      "brand": "HandCare",
+      "category": "medical-gloves",
+      "summary": "Sterile, anatomically shaped latex surgical gloves, packed in pairs.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Natural rubber latex"
+        },
+        {
+          "label": "AQL",
+          "value": "1.5"
+        },
+        {
+          "label": "Sterile",
+          "value": "Yes"
+        },
+        {
+          "label": "Shape",
+          "value": "Anatomic"
+        },
+        {
+          "label": "Surface",
+          "value": "Micro-rough"
+        }
+      ],
+      "sizes": [
+        "7.0",
+        "7.5",
+        "8.0"
+      ],
+      "uses": [
+        "Surgery",
+        "Hospitals and clinics",
+        "Laboratories",
+        "Doctors and dentists"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": true,
+      "images": [
+        "/images/products/latex-surgical-sterile-1.webp",
+        "/images/products/latex-surgical-sterile-2.webp"
+      ]
+    },
+    {
+      "slug": "polythene-gloves",
+      "name": "Polythene Gloves",
+      "brand": "HandCare",
+      "category": "medical-gloves",
+      "summary": "Clear disposable polythene gloves for hygiene, food handling and dispensing.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Polythene"
+        },
+        {
+          "label": "Colour",
+          "value": "Clear"
+        }
+      ],
+      "sizes": [
+        "Large"
+      ],
+      "uses": [
+        "Hygiene",
+        "Food handling",
+        "Wet handling",
+        "Packaging",
+        "Dispensing"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/polythene-gloves-1.webp",
+        "/images/products/polythene-gloves-2.webp"
+      ]
+    },
+    {
+      "slug": "cotton-knitted",
+      "name": "Cotton Knitted Gloves",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Plain-knit cotton gloves for light handling and warehouse work.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Cotton, plain knit"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "General handling",
+        "Warehouses",
+        "Agriculture",
+        "Packaging"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/cotton-knitted-1.webp"
+      ]
+    },
+    {
+      "slug": "diamond-grip-topaz",
+      "name": "Diamond Grip Topaz Gloves",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Latex-coated work gloves with a diamond-textured palm for a sure grip.",
+      "specs": [
+        {
+          "label": "Liner",
+          "value": "Polycotton"
+        },
+        {
+          "label": "Coating",
+          "value": "Latex palm"
+        },
+        {
+          "label": "Grip",
+          "value": "Diamond textured"
+        }
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "uses": [
+        "General handling",
+        "Warehouses",
+        "Agriculture",
+        "Construction",
+        "Maintenance",
+        "Transport",
+        "Refuse collection"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": false,
+      "images": [
+        "/images/products/diamond-grip-topaz-1.webp",
+        "/images/products/diamond-grip-topaz-2.webp"
+      ]
+    },
+    {
+      "slug": "diamond-grip-topaz-cold",
+      "name": "Cold Room Topaz Gloves",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Lined, latex-coated gloves made for cold rooms and pack houses.",
+      "specs": [
+        {
+          "label": "Lining",
+          "value": "Lined for warmth"
+        },
+        {
+          "label": "Coating",
+          "value": "Latex palm"
+        }
+      ],
+      "sizes": [
+        "L"
+      ],
+      "uses": [
+        "Cold rooms",
+        "Pack houses"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": false,
+      "images": [
+        "/images/products/diamond-grip-topaz-cold-1.webp"
+      ]
+    },
+    {
+      "slug": "nitrile-industrial-gloves",
+      "name": "Nitrile Industrial Gloves, 13\"",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Flock-lined nitrile gauntlets for food processing, cleaning and chemical handling.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Nitrile, flock lined"
+        },
+        {
+          "label": "Length",
+          "value": "13\""
+        }
+      ],
+      "sizes": [
+        "XL"
+      ],
+      "uses": [
+        "Food processing",
+        "General industry",
+        "Cleaning",
+        "Chemical handling"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/nitrile-industrial-gloves-1.webp"
+      ]
+    },
+    {
+      "slug": "household-gloves",
+      "name": "Household Gloves",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Flock-lined, medium-weight rubber gloves in three colours.",
+      "specs": [
+        {
+          "label": "Lining",
+          "value": "Flock lined"
+        },
+        {
+          "label": "Weight",
+          "value": "Medium"
+        },
+        {
+          "label": "Colours",
+          "value": "Yellow, blue, pink"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "uses": [
+        "Domestic cleaning",
+        "Food processing",
+        "Industry",
+        "Handling"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": false,
+      "images": [
+        "/images/products/household-gloves-1.webp",
+        "/images/products/household-gloves-2.webp"
+      ]
+    },
+    {
+      "slug": "industrial-gloves",
+      "name": "Industrial Gloves, Double Face",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Heavy-duty double-face rubber gloves in three weights and lengths.",
+      "specs": [
+        {
+          "label": "Face",
+          "value": "Double face"
+        },
+        {
+          "label": "Options",
+          "value": "110g 14\", 250g 16\", 300g 18\""
+        }
+      ],
+      "sizes": [
+        "XL"
+      ],
+      "uses": [
+        "Domestic",
+        "Industry",
+        "Construction",
+        "Agriculture",
+        "Maintenance",
+        "Cleaning"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": false,
+      "images": [
+        "/images/products/industrial-gloves-1.webp",
+        "/images/products/industrial-gloves-2.webp",
+        "/images/products/industrial-gloves-3.webp"
+      ]
+    },
+    {
+      "slug": "leather-14",
+      "name": "Leather Gloves 14\", Weld Plus",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Split-leather welding gloves in grey and yellow.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Split leather"
+        },
+        {
+          "label": "Length",
+          "value": "14\""
+        },
+        {
+          "label": "Colour",
+          "value": "Grey / yellow"
+        }
+      ],
+      "sizes": [
+        "14\""
+      ],
+      "uses": [
+        "Welding",
+        "Hot works",
+        "Construction",
+        "Agriculture",
+        "Maintenance"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/leather-14-1.webp"
+      ]
+    },
+    {
+      "slug": "leather-16-double-palm",
+      "name": "Leather Gloves 16\", Double Palm Weld Plus",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Longer split-leather welding gloves with a reinforced double palm.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Split leather, double palm"
+        },
+        {
+          "label": "Length",
+          "value": "16\""
+        },
+        {
+          "label": "Colour",
+          "value": "Red / yellow"
+        }
+      ],
+      "sizes": [
+        "16\""
+      ],
+      "uses": [
+        "Welding",
+        "Hot works",
+        "Construction",
+        "Agriculture",
+        "Maintenance"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/leather-16-double-palm-1.webp"
+      ]
+    },
+    {
+      "slug": "rigger-leather",
+      "name": "Double Palm Rigger Gloves, Leather",
+      "brand": "HandCare",
+      "category": "work-gloves",
+      "summary": "Chrome split-leather rigger gloves for general site work.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Chrome split leather"
+        },
+        {
+          "label": "Palm",
+          "value": "Double"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "General handling",
+        "Construction",
+        "Agriculture",
+        "Maintenance"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": []
+    },
+    {
+      "slug": "adult-diapers",
+      "name": "Adult Diapers",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Day and night adult diapers in three waist fits.",
+      "specs": [
+        {
+          "label": "Use",
+          "value": "Day and night"
+        },
+        {
+          "label": "Medium",
+          "value": "32\"–44\" waist"
+        },
+        {
+          "label": "Large",
+          "value": "40\"–56\" waist"
+        },
+        {
+          "label": "X-Large",
+          "value": "52\"–68\" waist"
+        }
+      ],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "Home care"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/adult-diapers-1.webp",
+        "/images/products/adult-diapers-2.webp",
+        "/images/products/adult-diapers-3.webp"
+      ]
+    },
+    {
+      "slug": "firstaid-personal",
+      "name": "First Aid Kit, Compact / Personal",
+      "brand": "HealthCare",
+      "category": "first-aid",
+      "summary": "A compact 22-item kit sized for cars and vans.",
+      "specs": [
+        {
+          "label": "Contents",
+          "value": "22 items"
+        },
+        {
+          "label": "Size",
+          "value": "Compact"
+        }
+      ],
+      "sizes": [
+        "Compact"
+      ],
+      "uses": [
+        "Cars",
+        "Vans"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/firstaid-personal-1.webp",
+        "/images/products/firstaid-personal-2.webp"
+      ]
+    },
+    {
+      "slug": "firstaid-general",
+      "name": "First Aid Kit, Wall Mountable (PSV)",
+      "brand": "HealthCare",
+      "category": "first-aid",
+      "summary": "A 25-item, wall-mountable kit in a plastic case, for PSVs, shops and homes.",
+      "specs": [
+        {
+          "label": "Contents",
+          "value": "25 items"
+        },
+        {
+          "label": "Case",
+          "value": "Plastic, wall mountable"
+        },
+        {
+          "label": "Size",
+          "value": "Medium"
+        }
+      ],
+      "sizes": [
+        "Medium"
+      ],
+      "uses": [
+        "PSV vehicles",
+        "Shops",
+        "Cars",
+        "Homes"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/firstaid-general-1.webp",
+        "/images/products/firstaid-general-2.webp"
+      ]
+    },
+    {
+      "slug": "firstaid-industrial",
+      "name": "First Aid Kit, Industrial / Occupational",
+      "brand": "HealthCare",
+      "category": "first-aid",
+      "summary": "A 26-item occupational kit in a metal cabinet for workplaces and schools.",
+      "specs": [
+        {
+          "label": "Contents",
+          "value": "26 items"
+        },
+        {
+          "label": "Case",
+          "value": "Metal cabinet"
+        },
+        {
+          "label": "Size",
+          "value": "Large"
+        }
+      ],
+      "sizes": [
+        "Large"
+      ],
+      "uses": [
+        "First aid rooms",
+        "Industry",
+        "Schools",
+        "Offices"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/firstaid-industrial-1.webp"
+      ]
+    },
+    {
+      "slug": "surgical-masks",
+      "name": "3 Ply Surgical Masks",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Three-ply disposable face masks with ear loops.",
+      "specs": [
+        {
+          "label": "Layers",
+          "value": "3 ply"
+        },
+        {
+          "label": "Fastening",
+          "value": "Ear loop"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Hygiene",
+        "Hospitals and clinics",
+        "Laboratories",
+        "Food processing"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/surgical-masks-1.webp",
+        "/images/products/surgical-masks-2.webp"
+      ]
+    },
+    {
+      "slug": "hair-nets",
+      "name": "Nurse Caps / Hair Nets 21\"",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Disposable 21\" bouffant caps in white and blue.",
+      "specs": [
+        {
+          "label": "Size",
+          "value": "21\""
+        },
+        {
+          "label": "Colours",
+          "value": "White, blue"
+        }
+      ],
+      "sizes": [
+        "21\""
+      ],
+      "uses": [
+        "Hygiene",
+        "Hospitals and clinics",
+        "Food processing",
+        "Industry"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/hair-nets-1.webp",
+        "/images/products/hair-nets-2.webp",
+        "/images/products/hair-nets-3.webp"
+      ]
+    },
+    {
+      "slug": "shoe-covers",
+      "name": "Shoe Covers, PE",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Blue disposable plastic shoe covers for clean areas.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "PE plastic"
+        },
+        {
+          "label": "Colour",
+          "value": "Blue"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Hygiene",
+        "Hospitals and clinics",
+        "Food processing",
+        "Clean areas"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/shoe-covers-1.webp"
+      ]
+    },
+    {
+      "slug": "polythene-aprons",
+      "name": "Polythene Aprons, Extra Long",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Extra-long disposable polythene aprons in blue.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "Disposable polythene"
+        },
+        {
+          "label": "Length",
+          "value": "Extra long"
+        },
+        {
+          "label": "Colour",
+          "value": "Blue"
+        }
+      ],
+      "sizes": [
+        "Long"
+      ],
+      "uses": [
+        "Hygiene",
+        "Hospitals and clinics",
+        "Food processing",
+        "Dispensing"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/polythene-aprons-1.webp",
+        "/images/products/polythene-aprons-2.webp"
+      ]
+    },
+    {
+      "slug": "crepe-bandage",
+      "name": "Crepe Bandages",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Crepe bandages in three widths, each 4.5 m long.",
+      "specs": [
+        {
+          "label": "Widths",
+          "value": "5 cm, 10 cm, 15 cm"
+        },
+        {
+          "label": "Length",
+          "value": "4.5 m"
+        }
+      ],
+      "sizes": [
+        "2\" (5 cm)",
+        "4\" (10 cm)",
+        "6\" (15 cm)"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "First aid"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/crepe-bandage-1.webp",
+        "/images/products/crepe-bandage-2.webp",
+        "/images/products/crepe-bandage-3.webp"
+      ]
+    },
+    {
+      "slug": "gauze-swabs",
+      "name": "Sterile Gauze Swabs",
+      "brand": "HealthCare",
+      "category": "clinical-disposables",
+      "summary": "Sterile 12-ply cotton gauze swabs, 10 x 10 cm, in packs of five.",
+      "specs": [
+        {
+          "label": "Material",
+          "value": "100% cotton"
+        },
+        {
+          "label": "Ply",
+          "value": "12"
+        },
+        {
+          "label": "Size",
+          "value": "10 x 10 cm"
+        },
+        {
+          "label": "Sterile",
+          "value": "Yes"
+        },
+        {
+          "label": "Standard",
+          "value": "Type VIII, KS08-639"
+        }
+      ],
+      "sizes": [
+        "10 x 10 cm"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "First aid"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/gauze-swabs-1.webp"
+      ]
+    },
+    {
+      "slug": "respirators",
+      "name": "Half Face Respirators",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "Single and twin half-face respirators for chemical and industrial work.",
+      "specs": [
+        {
+          "label": "Types",
+          "value": "Single or twin half face"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Chemical handling",
+        "Industry",
+        "Low-toxic environments"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/respirators-1.webp"
+      ]
+    },
+    {
+      "slug": "dust-filter-mask",
+      "name": "Dust Filter Mask, Plastic",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "A reusable blue plastic dust filter mask.",
+      "specs": [
+        {
+          "label": "Colour",
+          "value": "Blue"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Industry",
+        "Dust",
+        "Cleaning",
+        "Non-toxic environments"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/dust-filter-mask-1.webp"
+      ]
+    },
+    {
+      "slug": "dust-masks",
+      "name": "Dust Masks",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "Disposable dust masks in light and heavy gauge.",
+      "specs": [
+        {
+          "label": "Grades",
+          "value": "Light gauge (blue box), heavy gauge (yellow box)"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Hygiene",
+        "Industry",
+        "Food",
+        "Dust",
+        "Cleaning"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": true,
+      "images": [
+        "/images/products/dust-masks-1.webp",
+        "/images/products/dust-masks-2.webp"
+      ]
+    },
+    {
+      "slug": "goggles",
+      "name": "Safety Goggles",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "Standard and anti-mist safety goggles.",
+      "specs": [
+        {
+          "label": "Types",
+          "value": "Standard, anti-mist"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Clinical",
+        "Food handling",
+        "Industry",
+        "Laboratories"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/goggles-1.webp",
+        "/images/products/goggles-2.webp"
+      ]
+    },
+    {
+      "slug": "ear-muffs",
+      "name": "Ear Muffs",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "Over-ear hearing protection for noisy workplaces.",
+      "specs": [
+        {
+          "label": "Type",
+          "value": "Over-ear"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Industry",
+        "Construction",
+        "Workshops"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/ear-muffs-1.webp",
+        "/images/products/ear-muffs-2.webp"
+      ]
+    },
+    {
+      "slug": "ear-plugs",
+      "name": "Ear Plugs with Case",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "Corded ear plugs supplied in a carry case.",
+      "specs": [
+        {
+          "label": "Type",
+          "value": "Corded, with case"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Industry",
+        "Construction",
+        "Workshops"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/ear-plugs-1.webp",
+        "/images/products/ear-plugs-2.webp"
+      ]
+    },
+    {
+      "slug": "hi-vis-vest",
+      "name": "High Visibility Vest",
+      "brand": "HealthCare",
+      "category": "safety-gear",
+      "summary": "Hi-vis vest with two bands of 3M reflective tape.",
+      "specs": [
+        {
+          "label": "Tape",
+          "value": "3M reflective, 2 band"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Construction",
+        "Transport",
+        "Warehouses",
+        "Events"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": []
+    },
+    {
+      "slug": "thermometer-ir",
+      "name": "Infra-red Thermometer",
+      "brand": "HealthCare",
+      "category": "thermometers",
+      "summary": "A non-contact infra-red thermometer for quick temperature checks.",
+      "specs": [
+        {
+          "label": "Type",
+          "value": "Non-contact infra-red"
+        }
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "uses": [
+        "Hospitals and clinics",
+        "Homes",
+        "Workplaces",
+        "Industry"
+      ],
+      "latex": false,
+      "latexNote": null,
+      "singleUse": false,
+      "images": [
+        "/images/products/thermometer-ir-1.webp"
+      ]
+    },
+    {
+      "slug": "rubber-bands",
+      "name": "Rubber Bands",
+      "brand": "HealthCare",
+      "category": "rubber-bands",
+      "summary": "Natural and blue rubber bands, supplied in 25 kg sacks.",
+      "specs": [
+        {
+          "label": "Qualities",
+          "value": "70% and 100%"
+        },
+        {
+          "label": "Colours",
+          "value": "Natural (all sizes), blue (16\")"
+        },
+        {
+          "label": "Pack",
+          "value": "25 kg sack"
+        }
+      ],
+      "sizes": [
+        "14\"",
+        "16\"",
+        "18\"",
+        "32/16"
+      ],
+      "uses": [
+        "Flower packing",
+        "Horticulture",
+        "Packaging",
+        "Banks"
+      ],
+      "latex": true,
+      "latexNote": "Contains natural rubber latex, which may cause allergic reactions in some people.",
+      "singleUse": false,
+      "images": [
+        "/images/products/rubber-bands-1.webp",
+        "/images/products/rubber-bands-2.webp",
+        "/images/products/rubber-bands-3.webp"
+      ]
+    }
+  ],
+  "companyImages": {
+    "premises": "/images/company/premises.webp",
+    "van": "/images/company/van.webp"
+  }
+}

@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { primaryEmail, primaryPhone } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Need stock for your team?',
+  text = 'Tell us what you need and in what quantities. Our sales team will come back to you with availability and a quotation.',
+} = Astro.props;
+---
+<section class="band">
+  <div class="wrap band__inner">
+    <div class="band__copy">
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="band__actions">
+      <a class="btn btn--cyan" href="/contact/">Send an enquiry <Icon name="arrow" /></a>
+      <div class="band__direct">
+        <a href={`tel:${primaryPhone.tel}`}><Icon name="phone" /> {primaryPhone.value}</a>
+        <a href={`mailto:${primaryEmail.value}`}><Icon name="mail" /> {primaryEmail.value}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .band { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+  .band::before { content: ''; position: absolute; inset: -40% -10% auto auto; width: 60%; height: 220%; background: linear-gradient(180deg, rgba(0,173,239,.35), rgba(84,199,223,.15)); transform: rotate(12deg); pointer-events: none; }
+  .band__inner { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; padding-top: 72px; padding-bottom: 72px; }
+  .band__copy { max-width: 560px; }
+  .band h2 { color: #fff; margin-bottom: 12px; }
+  .band p { color: #d5d8ff; margin: 0; font-size: 1.1rem; }
+  .band__actions { display: grid; gap: 18px; justify-items: start; }
+  .band__direct { display: flex; gap: 22px; flex-wrap: wrap; }
+  .band__direct a { color: #fff; text-decoration: none; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+  .band__direct a:hover { color: var(--aqua); }
+  .band__direct :global(svg) { width: 18px; height: 18px; color: var(--aqua); }
+</style>

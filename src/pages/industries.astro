@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { products } from '../data/site';
+
+const pick = (...slugs: string[]) => slugs.map((s) => products.find((p) => p.slug === s)!).filter(Boolean);
+const sectors = [
+  { id: 'healthcare', icon: 'hospital', name: 'Hospitals, clinics and pharmacies', text: 'Gloves, masks, caps, aprons, shoe covers, bandages, gauze swabs and adult diapers for wards, theatres and dispensaries.', items: pick('latex-exam-powderfree', 'latex-surgical-sterile', 'surgical-masks', 'gauze-swabs', 'adult-diapers') },
+  { id: 'labs', icon: 'flask', name: 'Dental surgeries and laboratories', text: 'Latex-free and powder-free gloves, masks and eye protection for precise, hygienic work.', items: pick('nitrile-exam-powderfree', 'surgical-masks', 'goggles', 'hair-nets') },
+  { id: 'farms', icon: 'flower', name: 'Flower farms and horticulture', text: 'Rubber bands for flower packing, plus gloves for the field, the pack house and the cold room.', items: pick('rubber-bands', 'diamond-grip-topaz', 'diamond-grip-topaz-cold', 'cotton-knitted') },
+  { id: 'food', icon: 'food', name: 'Food processing and hospitality', text: 'Hygiene essentials for clean areas: hair nets, aprons, shoe covers, polythene and nitrile gloves.', items: pick('hair-nets', 'polythene-aprons', 'shoe-covers', 'polythene-gloves', 'nitrile-industrial-gloves') },
+  { id: 'industry', icon: 'hardhat', name: 'Construction, manufacturing and industry', text: 'Hand, eye, hearing and respiratory protection for sites, workshops and plants.', items: pick('industrial-gloves', 'leather-16-double-palm', 'respirators', 'ear-muffs', 'hi-vis-vest') },
+  { id: 'transport', icon: 'bus', name: 'Transport, PSVs and fleets', text: 'Wall-mountable PSV first aid kits and compact kits for every vehicle.', items: pick('firstaid-general', 'firstaid-personal', 'hi-vis-vest') },
+  { id: 'offices', icon: 'building', name: 'Schools, offices and banks', text: 'Occupational first aid kits, thermometers and rubber bands.', items: pick('firstaid-industrial', 'thermometer-ir', 'rubber-bands') },
+];
+---
+<Base title="Industries we supply" description="HealthCare Direct supplies gloves, PPE, first aid kits and medical disposables to hospitals, labs, flower farms, food processors, industry and transport across Kenya.">
+  <section class="phead">
+    <div class="wrap">
+      <p class="eyebrow">Industries</p>
+      <h1>Supplying the teams <em class="accent">that keep Kenya running.</em></h1>
+      <p class="lede">Find the products most often ordered in your sector, or tell us what you need.</p>
+      <nav class="jump" aria-label="Jump to sector">
+        {sectors.map((s) => <a class="chip" href={`#${s.id}`}>{s.name.split(',')[0]}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="sectors">
+    {sectors.map((s, i) => (
+      <section class={`section sector ${i % 2 ? 'section--tint' : ''}`} id={s.id}>
+        <div class="wrap sector__inner">
+          <div class="sector__copy">
+            <div class="icon-tile"><Icon name={s.icon} /></div>
+            <h2>{s.name}</h2>
+            <p class="lede">{s.text}</p>
+            <a class="btn btn--primary btn--sm" href={`/contact/?product=${encodeURIComponent('Supplies for ' + s.name.toLowerCase())}`}>Enquire for your team <Icon name="arrow" /></a>
+          </div>
+          <ul class="sector__items">
+            {s.items.map((p) => (
+              <li>
+                <a href={`/products/${p.slug}/`}>
+                  {p.images[0] ? <img src={p.images[0]} alt="" loading="lazy" width="80" height="80" /> : <span class="sector__ph"><img src="/brand/butterfly.svg" alt="" /></span>}
+                  <span><small class={`brand-tag brand-tag--${p.brand.toLowerCase()}`}>{p.brand}</small><strong>{p.name}</strong></span>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .phead { background: var(--sky); padding: clamp(48px, 7vw, 88px) 0 clamp(40px, 5vw, 56px); }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .jump .chip { text-decoration: none; }
+  .jump .chip:hover { border-color: var(--navy); color: var(--navy); }
+  .sector { scroll-margin-top: 80px; padding: clamp(48px, 7vw, 80px) 0; }
+  .sector__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .sector__inner { grid-template-columns: 1fr; gap: 28px; } }
+  .sector h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .sector .lede { margin-bottom: 24px; }
+  .sector__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .sector__items a { display: grid; grid-template-columns: 64px 1fr 20px; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px 18px 10px 10px; text-decoration: none; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+  .sector__items a:hover { border-color: var(--navy); box-shadow: var(--shadow); color: var(--ink); }
+  .sector__items img, .sector__ph { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; background: #fff; }
+  .sector__ph { display: grid; place-items: center; background: var(--sky); }
+  .sector__ph img { width: 32px; height: 32px; background: none; }
+  .sector__items strong { display: block; font-size: 1rem; }
+  .sector__items small { font-size: 0.68rem; }
+  .sector__items :global(svg) { width: 18px; height: 18px; color: var(--navy); }
+</style>

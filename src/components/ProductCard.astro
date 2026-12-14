@@ -1,0 +1,35 @@
+---
+import type { Product } from '../data/site';
+import { categories } from '../data/site';
+import Placeholder from './Placeholder.astro';
+interface Props { product: Product }
+const { product } = Astro.props;
+const cat = categories.find((c) => c.id === product.category);
+const brandClass = product.brand === 'HandCare' ? 'handcare' : 'healthcare';
+---
+<a class="pcard" href={`/products/${product.slug}/`} data-category={product.category} data-brand={brandClass}>
+  <div class="pcard__media">
+    {product.images[0]
+      ? <img src={product.images[0]} alt={`${product.brand} ${product.name}`} loading="lazy" width="600" height="600" />
+      : <Placeholder brand={product.brand} />}
+  </div>
+  <div class="pcard__body">
+    <span class={`brand-tag brand-tag--${brandClass}`}>{product.brand}</span>
+    <h3>{product.name}</h3>
+    <p>{product.summary}</p>
+    <span class="pcard__meta">{cat?.name}</span>
+  </div>
+</a>
+
+<style>
+  .pcard { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .2s, border-color .2s; height: 100%; }
+  .pcard:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: #c9d3e6; color: inherit; }
+  .pcard__media { position: relative; aspect-ratio: 1 / 1; background: #fff; display: grid; place-items: center; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .pcard__media > :global(*) { position: absolute; inset: 0; }
+  .pcard__media img { width: 100%; height: 100%; object-fit: contain; padding: 18px; transition: transform .35s ease; }
+  .pcard:hover .pcard__media img { transform: scale(1.04); }
+  .pcard__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .pcard h3 { font-size: 1.08rem; margin: 4px 0 0; color: var(--ink); }
+  .pcard p { font-size: 0.93rem; color: var(--muted); margin: 0; }
+  .pcard__meta { margin-top: auto; padding-top: 10px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+</style>

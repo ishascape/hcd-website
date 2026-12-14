@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <section class="section">
+    <div class="wrap" style="text-align:center;display:grid;justify-items:center;gap:12px;padding:40px 0">
+      <img src="/brand/butterfly.svg" alt="" width="72" height="72" />
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">We couldn't find that page.</h1>
+      <p class="lede">It may have moved when we updated our site.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn--primary" href="/products/">Browse products</a>
+        <a class="btn btn--ghost" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </section>
+</Base>

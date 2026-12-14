@@ -1,0 +1,270 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ContactBand from '../components/ContactBand.astro';
+import { products, categories, industries, companyImages, primaryPhone } from '../data/site';
+
+const bySlug = (s: string) => products.find((p) => p.slug === s)!;
+const categoryImage: Record<string, string> = {
+  'medical-gloves': bySlug('latex-exam-powderfree').images[0],
+  'work-gloves': bySlug('diamond-grip-topaz').images[0],
+  'first-aid': bySlug('firstaid-industrial').images[0],
+  'clinical-disposables': bySlug('surgical-masks').images[0],
+  'safety-gear': bySlug('goggles').images[0],
+  thermometers: bySlug('thermometer-ir').images[0],
+  'rubber-bands': bySlug('rubber-bands').images[0],
+};
+const featured = ['nitrile-exam-powderfree', 'diamond-grip-topaz', 'firstaid-general', 'surgical-masks', 'crepe-bandage', 'rubber-bands', 'respirators', 'adult-diapers'].map(bySlug);
+const years = new Date().getFullYear() - 1996;
+const promises = [
+  { icon: 'truck', title: 'Direct importer', text: 'We import our own HealthCare and HandCare ranges and supply them in bulk, straight from our Nairobi warehouse.' },
+  { icon: 'shield', title: 'Registered products', text: 'Our products and suppliers are registered with the Pharmacy and Poisons Board and the Anti-Counterfeit Authority.' },
+  { icon: 'box', title: 'One supplier, full range', text: 'Gloves, first aid kits, PPE, medical disposables and rubber bands from a single, dependable source.' },
+  { icon: 'heart', title: 'Family business, since 1996', text: 'A Kenyan family company that has kept hospitals, farms and factories stocked for three decades.' },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="hero__ribbon" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Medical disposables · Gloves · PPE</p>
+        <h1>Supplying Kenya's care teams <em class="accent">since 1996.</em></h1>
+        <p class="hero__lede">Direct importers and distributors of medical disposables, first aid kits, personal protective equipment and rubber bands, under our own HealthCare and HandCare brands.</p>
+        <div class="hero__actions">
+          <a class="btn btn--cyan" href="/contact/">Enquire for bulk supply <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/products/">Browse products</a>
+        </div>
+        <a class="hero__call" href={`tel:${primaryPhone.tel}`}><Icon name="phone" /> Or call sales on <strong>{primaryPhone.value}</strong></a>
+      </div>
+      <div class="hero__media">
+        <img src={companyImages.premises} alt="The HealthCare Direct premises and delivery vans at Alpha Centre, Mombasa Road, Nairobi" width="960" height="640" fetchpriority="high" />
+        <div class="hero__badge">
+          <img src="/brand/butterfly.svg" alt="" width="44" height="44" />
+          <div><strong>{years}+ years</strong><span>supplying Kenya from Nairobi</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="At a glance">
+    <div class="wrap proof__grid">
+      <div><strong>1996</strong><span>Founded in Nairobi</span></div>
+      <div><strong>2</strong><span>Registered brands: HealthCare and HandCare</span></div>
+      <div><strong>{products.length}</strong><span>Product lines in our 2026 catalogue</span></div>
+      <div><strong>1,785</strong><span>Wheelchairs donated through Project Mobility Matters</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our brands</p>
+          <h2>Two trusted names, <em class="accent">one supplier.</em></h2>
+          <p class="lede">Every product we supply carries one of our own registered brands, so you know exactly what you are getting, every time you reorder.</p>
+        </div>
+      </div>
+      <div class="grid grid--2">
+        <a class="brandcard brandcard--handcare" href="/products/?brand=handcare">
+          <div class="brandcard__copy">
+            <img class="brandcard__mark" src="/brand/handcare-mark.svg" alt="" width="64" height="64" />
+            <h3>HandCare</h3>
+            <p>Our glove brand. Latex and nitrile examination gloves, sterile surgical gloves, and a full range of industrial, household and leather work gloves.</p>
+            <span class="brandcard__link">View HandCare gloves <Icon name="arrow" /></span>
+          </div>
+          <img class="brandcard__img" src={bySlug('latex-exam-powderfree').images[0]} alt="HandCare powder free latex examination gloves box" loading="lazy" />
+        </a>
+        <a class="brandcard brandcard--healthcare" href="/products/?brand=healthcare">
+          <div class="brandcard__copy">
+            <img class="brandcard__mark" src="/brand/butterfly.svg" alt="" width="64" height="64" />
+            <h3>HealthCare</h3>
+            <p>Our medical and safety brand. First aid kits, masks, caps, aprons, bandages, gauze, adult diapers, safety gear, thermometers and rubber bands.</p>
+            <span class="brandcard__link">View HealthCare products <Icon name="arrow" /></span>
+          </div>
+          <img class="brandcard__img" src={bySlug('firstaid-industrial').images[0]} alt="HealthCare occupational first aid kit" loading="lazy" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What we supply</p>
+          <h2>Our product range</h2>
+          <p class="lede">From the ward to the warehouse, everything is taken from our 2026 product catalogue.</p>
+        </div>
+        <a class="btn btn--ghost" href="/products/">See all products <Icon name="arrow" /></a>
+      </div>
+      <div class="cats">
+        {categories.map((c) => (
+          <a class="cat" href={`/products/?category=${c.id}`}>
+            <div class="cat__img"><img src={categoryImage[c.id]} alt="" loading="lazy" /></div>
+            <div class="cat__body">
+              <span class={`brand-tag brand-tag--${c.brand.toLowerCase()}`}>{c.brand}</span>
+              <h3>{c.name}</h3>
+              <p>{c.blurb}</p>
+            </div>
+          </a>
+        ))}
+        <a class="cat cat--cta" href="/contact/">
+          <div class="cat__body">
+            <h3>Can't see what you need?</h3>
+            <p>Ask our sales team. We'll tell you what's in stock and what we can source.</p>
+            <span class="brandcard__link">Ask us <Icon name="arrow" /></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Popular lines</p>
+          <h2>Stocked and ready to supply</h2>
+        </div>
+        <a class="btn btn--ghost" href="/products/">All products <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4">
+        {featured.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark why">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Why HealthCare Direct</p>
+          <h2>Dependable supply, <em class="accent">straight from the importer.</em></h2>
+        </div>
+      </div>
+      <div class="grid grid--4">
+        {promises.map((p) => (
+          <div class="why__item">
+            <div class="icon-tile"><Icon name={p.icon} /></div>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Industries</p>
+          <h2>Who we supply</h2>
+          <p class="lede">Hospitals, clinics, farms, factories, kitchens and fleets across Kenya rely on our stock.</p>
+        </div>
+        <a class="btn btn--ghost" href="/industries/">Industries we serve <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--4">
+        {industries.map((i) => (
+          <div class="card ind">
+            <div class="icon-tile"><Icon name={i.icon} /></div>
+            <h3>{i.name}</h3>
+            <p class="small">{i.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky community">
+    <div class="wrap community__inner">
+      <div>
+        <p class="eyebrow">Giving back</p>
+        <h2>Project Mobility Matters</h2>
+        <p class="lede">Since 2018 we have donated 1,785 wheelchairs and 1,050 mobility aids across Kenya, working with partners including The Amara Charitable Trust, Teresa's homes for the elderly and disabled, and Lions and Rotary clubs.</p>
+        <a class="btn btn--primary" href="/about/#community">Read our story <Icon name="arrow" /></a>
+      </div>
+      <dl class="community__stats">
+        <div><dt>Wheelchairs donated</dt><dd>1,785</dd></div>
+        <div><dt>Mobility aids donated</dt><dd>1,050</dd></div>
+        <div><dt>Supporting communities since</dt><dd>1996</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <ContactBand />
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% 10%, #2a2e8a 0%, var(--midnight) 60%); color: #fff; }
+  .hero__ribbon { position: absolute; right: -12%; top: -30%; width: 46%; height: 170%; background: linear-gradient(180deg, var(--cyan), var(--aqua)); opacity: .22; transform: rotate(12deg); }
+  .hero__inner { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(64px, 9vw, 120px); }
+  @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; } }
+  .hero .eyebrow { color: var(--aqua); }
+  .hero h1 { color: #fff; }
+  .hero h1 .accent { color: var(--aqua); }
+  .hero__lede { font-size: clamp(1.08rem, 1.5vw, 1.25rem); color: #d5d8ff; max-width: 54ch; margin: 22px 0 32px; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero__call { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; color: #c9ccf3; text-decoration: none; }
+  .hero__call strong { color: #fff; }
+  .hero__call:hover { color: #fff; }
+  .hero__call :global(svg) { width: 18px; height: 18px; color: var(--aqua); }
+  .hero__media { position: relative; }
+  .hero__media > img { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .hero__badge { position: absolute; left: -20px; bottom: -24px; display: flex; gap: 14px; align-items: center; background: #fff; color: var(--ink); border-radius: var(--radius); padding: 14px 20px 14px 16px; box-shadow: var(--shadow-lg); }
+  .hero__badge strong { display: block; color: var(--navy); font-size: 1.15rem; }
+  .hero__badge span { font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 560px) { .hero__badge { left: 12px; bottom: -20px; } }
+
+  .proof { border-bottom: 1px solid var(--line); }
+  .proof__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .proof__grid > div { padding: 34px 24px; border-left: 1px solid var(--line); }
+  .proof__grid > div:first-child { border-left: 0; padding-left: 0; }
+  .proof strong { display: block; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--navy); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .proof span { font-size: 0.93rem; color: var(--muted); }
+  @media (max-width: 800px) { .proof__grid { grid-template-columns: 1fr 1fr; } .proof__grid > div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); } .proof__grid > div:nth-child(-n+2) { border-top: 0; } }
+
+  .brandcard { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 12px; border-radius: var(--radius-lg); padding: 36px; text-decoration: none; color: var(--ink); overflow: hidden; transition: transform .2s, box-shadow .2s; min-height: 320px; }
+  .brandcard:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: var(--ink); }
+  .brandcard--handcare { background: var(--red-tint); }
+  .brandcard--healthcare { background: var(--sky); }
+  .brandcard__mark { width: 56px; height: 56px; margin-bottom: 16px; }
+  .brandcard h3 { font-size: 1.8rem; }
+  .brandcard--handcare h3 { color: var(--deep-red); }
+  .brandcard--healthcare h3 { color: var(--deep-cyan); }
+  .brandcard p { color: var(--muted); }
+  .brandcard__img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: var(--radius); padding: 14px; mix-blend-mode: multiply; }
+  .brandcard__link { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--navy); }
+  .brandcard__link :global(svg) { width: 18px; height: 18px; transition: transform .2s; }
+  a:hover .brandcard__link :global(svg) { transform: translateX(4px); }
+  @media (max-width: 560px) { .brandcard { grid-template-columns: 1fr; padding: 28px; } .brandcard__img { max-width: 220px; } }
+
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px; }
+  .cat { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+  .cat:hover { box-shadow: var(--shadow); transform: translateY(-3px); color: inherit; }
+  .cat__img { position: relative; aspect-ratio: 16 / 10; background: #fff; border-bottom: 1px solid var(--line); }
+  .cat__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 16px; }
+  .cat__body { padding: 20px 22px 24px; }
+  .cat h3 { margin: 6px 0; color: var(--ink); font-size: 1.15rem; }
+  .cat p { font-size: 0.93rem; color: var(--muted); margin: 0; }
+  .cat--cta { background: var(--navy); border-color: var(--navy); justify-content: center; }
+  .cat--cta h3 { color: #fff; font-size: 1.4rem; }
+  .cat--cta p { color: #d5d8ff; margin-bottom: 18px; }
+  .cat--cta .brandcard__link { color: var(--aqua); }
+
+  .why__item { border-top: 1px solid rgba(255,255,255,.15); padding-top: 24px; }
+  .why .icon-tile { background: rgba(0,173,239,.15); color: var(--aqua); }
+  .why p { color: #c4c8f0; font-size: 0.97rem; }
+
+  .ind h3 { font-size: 1.05rem; }
+  .ind p { margin: 0; }
+
+  .community__inner { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  @media (max-width: 860px) { .community__inner { grid-template-columns: 1fr; } }
+  .community__stats { margin: 0; display: grid; gap: 16px; }
+  .community__stats div { background: #fff; border-radius: var(--radius); padding: 22px 26px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .community__stats dt { color: var(--muted); font-weight: 600; }
+  .community__stats dd { margin: 0; font-size: 2rem; font-weight: 800; color: var(--navy); letter-spacing: -0.03em; }
+</style>
